@@ -500,7 +500,7 @@
   </style>
 </head>
 <body>
-  <main id="marketing-site" class="site" hidden>
+  <main id="marketing-site" class="site">
     <header class="hero">
       <nav class="topbar" aria-label="Navegacao principal">
         <div class="brand">Deli<span>Go</span></div>
@@ -520,36 +520,30 @@
 
       <div class="hero-grid">
         <div>
-          <div class="pill">Entrega rapida em Maputo</div>
-          <h1>Maputo nunca para. Nos tambem nao.</h1>
-          <p class="lead">Peca comida online, acompanhe em tempo real e conecte clientes, restaurantes e estafetas numa unica plataforma DeliGo.</p>
+          <div class="pill">DeliGo Eats · Moçambique</div>
+          <h1>A tua comida, mais perto de ti.</h1>
+          <p class="lead">Descobre restaurantes, escolhe os teus pratos favoritos e faz o teu pedido online. A DeliGo Eats aproxima clientes, restaurantes e estafetas numa experiência simples.</p>
           <div class="actions">
             <a class="btn primary" href="/#/login?role=client">Pedir Agora</a>
             <a class="btn" href="/#/register?role=client">Cadastrar Cliente</a>
             <a class="btn" href="/#/register?role=restaurant">Cadastrar Restaurante</a>
             <a class="btn" href="/#/register?role=courier">Ser Estafeta</a>
           </div>
-          <div class="metrics" aria-label="Estatisticas em tempo real">
-            <div class="metric"><small>Pedidos ativos</small><b style="color: var(--red-strong)">128</b></div>
-            <div class="metric"><small>Entregas hoje</small><b style="color: var(--green)">1.247</b></div>
-            <div class="metric"><small>Restaurantes ativos</small><b style="color: var(--yellow)">86</b></div>
-            <div class="metric"><small>Estafetas online</small><b style="color: var(--blue)">312</b></div>
-          </div>
         </div>
 
-        <aside class="timeline" aria-label="Estado de pedido em tempo real">
-          <div class="timeline-card"><div class="icon">🛍</div><div><strong>Cliente fez o pedido</strong><span>Polana, Maputo</span></div></div>
-          <div class="timeline-card"><div class="icon">🏪</div><div><strong>Restaurante recebeu</strong><span>Kudu Burger</span></div></div>
-          <div class="timeline-card"><div class="icon">🏍</div><div><strong>Estafeta a caminho</strong><span>Honda CG 125</span></div></div>
+        <aside class="timeline" aria-label="Como funciona a DeliGo Eats">
+          <div class="timeline-card"><div class="icon">🍽</div><div><strong>Descobre opções</strong><span>Encontra restaurantes e pratos na plataforma.</span></div></div>
+          <div class="timeline-card"><div class="icon">🛍</div><div><strong>Faz o teu pedido</strong><span>Escolhe o que queres e segue o fluxo de pedido.</span></div></div>
+          <div class="timeline-card"><div class="icon">🛵</div><div><strong>Recebe a tua comida</strong><span>Uma experiência que liga clientes, restaurantes e estafetas.</span></div></div>
         </aside>
       </div>
     </header>
 
     <section id="como-funciona">
       <div class="section-inner">
-        <div class="eyebrow">Uma plataforma, tres movimentos</div>
-        <h2>Cliente pede. Restaurante prepara. Estafeta entrega.</h2>
-        <p class="section-lead">A DeliGo junta pedido online, painel no computador e acompanhamento em tempo real para criar uma experiencia simples em Maputo.</p>
+        <div class="eyebrow">Uma plataforma para ligar pessoas</div>
+        <h2>O teu próximo prato começa aqui.</h2>
+        <p class="section-lead">A DeliGo Eats liga clientes a restaurantes e estafetas, com ferramentas digitais para tornar o processo de pedido e entrega mais simples.</p>
         <div class="cards">
           <article class="card"><div class="card-icon">📱</div><h3>Clientes pedem sem instalar</h3><p>A pessoa encontra a DeliGo no Google, entra ou cria conta e faz o pedido pelo mesmo fluxo do app.</p><p style="margin-top:16px"><a class="btn primary" href="/#/login?role=client">Login cliente</a> <a class="btn" href="/#/register?role=client">Cadastro</a></p></article>
           <article id="restaurantes" class="card"><div class="card-icon">💻</div><h3>Restaurantes trabalham no computador</h3><p>Pedidos, pratos, status, vendas e carteira ficam no dashboard real do restaurante.</p><p style="margin-top:16px"><a class="btn primary" href="/#/login?role=restaurant">Login restaurante</a> <a class="btn" href="/#/register?role=restaurant">Cadastro</a></p></article>
@@ -560,9 +554,9 @@
 
     <section class="dark">
       <div class="section-inner">
-        <div class="eyebrow">Google encontra a DeliGo</div>
-        <h2>Paginas preparadas para delivery em Maputo.</h2>
-        <p class="section-lead">A homepage fala a lingua que clientes pesquisam: delivery, restaurantes, comida online, pedidos e entrega rapida em Maputo.</p>
+        <div class="eyebrow">DeliGo Eats</div>
+        <h2>Mais perto dos sabores que gostas.</h2>
+        <p class="section-lead">Explora a plataforma, entra na tua conta ou junta-te à rede DeliGo como restaurante ou estafeta.</p>
         <div class="chips">
           <span class="chip">delivery em Maputo</span>
           <span class="chip">pedir comida online</span>
@@ -577,13 +571,25 @@
 
   <div id="flutter-host" class="flutter-host"></div>
   <script>
-    // Boot the public Flutter home directly; the marketing shell is not a splash screen.
-    document.getElementById("flutter-host").className = "";
-    document.getElementById("marketing-site")?.remove();
-    const script = document.createElement("script");
-    script.src = "flutter_bootstrap.js";
-    script.async = true;
-    document.body.appendChild(script);
+    // Keep the public marketing page as the default entry point.
+    // Flutter is loaded only for application routes (/#/login, /#/register, etc.).
+    const marketingSite = document.getElementById("marketing-site");
+    const flutterHost = document.getElementById("flutter-host");
+    let flutterStarted = false;
+
+    function bootFlutterForAppRoute() {
+      if (!window.location.hash || flutterStarted) return;
+      flutterStarted = true;
+      marketingSite?.remove();
+      flutterHost.className = "";
+      const script = document.createElement("script");
+      script.src = "flutter_bootstrap.js";
+      script.async = true;
+      document.body.appendChild(script);
+    }
+
+    bootFlutterForAppRoute();
+    window.addEventListener("hashchange", bootFlutterForAppRoute);
   </script>
 </body>
 </html>
